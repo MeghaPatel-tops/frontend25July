@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useReducer, useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
@@ -8,10 +8,27 @@ import About from './Components/About'
 import Services from './Components/Services'
 import Fruits from './Components/Fruits'
 import Products from './Components/products'
+import Login from './Components/Login'
+import UserReducer from './feature/UserReducer'
+import CounterParent from './Components/CounterParent'
 
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(0);
+  const [state,dispatch]= useReducer(UserReducer,null)
+  const loginUser = ()=>{
+      let username= prompt("Enter username")
+       dispatch({type:'login',uname:username})
+       
+  }
+  const logoutUser = ()=>{
+      alert(state)
+       dispatch({type:'logout'})
+  }
+
+  useEffect(()=>{
+
+  },[state])
 
   return (
     <>
@@ -32,6 +49,24 @@ function App() {
           <li>
              <NavLink to={'/product'}>Products</NavLink>
           </li>
+           <li>
+             {
+                  state == null ?
+                   <button onClick={loginUser}>
+                     Login
+                  </button>
+                  :
+                  <div>
+                     <span>Welcome:{state}</span>
+                      <button onClick={logoutUser}>
+                     Logout
+                  </button>
+                  </div>
+           
+         
+         }
+           </li>
+          
        </ul>
 
        <Routes>
@@ -39,6 +74,8 @@ function App() {
            <Route path='/about' element={<About/>}></Route>
            <Route path='/fruits' element={<Fruits/>}></Route>
            <Route path='/product' element={<Products/>}></Route>
+           <Route path='/login' element={<Login/>}></Route>
+           <Route path='/counter' element={<CounterParent/>}></Route>
        </Routes>
     </>
   )
