@@ -81,7 +81,7 @@ function Index() {
                                      <td>{index.price}</td>
                                      <td> <td>{index.description}</td></td>
                                     <td>
-                                        <button className="btn btn-sm btn-warning me-2">Edit</button>
+                                        <NavLink className="btn btn-sm btn-warning me-2" to={'/product/edit/'+index.id}>Edit</NavLink>
                                         <button className="btn btn-sm btn-danger" onClick={()=>{
                                           deleteProduct(index.id)
                                         }}>Delete</button>

@@ -10,6 +10,8 @@ import Home from './Components/Home'
 import Navbar from './Components/Navbar'
 import Index from './Components/Product/Index'
 import Create from './Components/Product/Create'
+import Edit from './Components/Product/Edit'
+import Login from './Components/Login'
 
 
 function App() {
@@ -25,6 +27,8 @@ function App() {
               <Route path='/' element={<Home/>}></Route>
               <Route path='/product' element={<Index/>}></Route>
               <Route path='/product/create' element={<Create/>}></Route>
+              <Route path='/product/edit/:id' element={<Edit/>}></Route>
+              <Route path='/login' element={<Login/>}></Route>
           </Routes>
            </div>
       </div>

@@ -18,6 +18,10 @@ function Navbar() {
                         <li className="nav-item">
                             <a className="nav-link text-white" href="#">Link 3</a>
                         </li>
+                        
+                        <li className='nav-item ms-auto'>
+                            <NavLink className="nav-link text-white" to={'/login'}>Login</NavLink> 
+                        </li>
                     </ul>
                 </div>
 
