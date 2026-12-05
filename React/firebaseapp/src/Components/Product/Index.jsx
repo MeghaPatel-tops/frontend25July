@@ -1,11 +1,14 @@
 import { collection, deleteDoc, doc, getDocs } from 'firebase/firestore'
-import React, { useEffect, useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import React, { useContext, useEffect, useLayoutEffect, useState } from 'react'
+import { NavLink, useNavigate } from 'react-router-dom'
 import { db } from '../../Firesbase/db'
+import { UserContext } from '../../context/UserContext'
 
 function Index() {
+    const {logged}=useContext(UserContext)
   const [productarray ,setProductarray]=useState([])
   const [flag,setFlag]=useState(0)
+  const navigate = useNavigate();
   const getProductData = async()=>{
      try {
      const docRef = collection(db,'products')
@@ -36,6 +39,17 @@ function Index() {
       }
   }
 
+  useLayoutEffect(()=>{
+        
+        if(!logged){
+            alert("login first")
+            navigate('/login')
+        }
+  },[flag,navigate])
+
+  if (!logged) {
+    return null;
+}
   useEffect(()=>{
     getProductData();
   },[flag])

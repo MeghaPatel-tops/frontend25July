@@ -11,6 +11,7 @@ import Products from './Components/products'
 import Login from './Components/Login'
 import UserReducer from './feature/UserReducer'
 import CounterParent from './Components/CounterParent'
+import WordCountApp from './Components/WordCountApp'
 
 
 function App() {
@@ -76,6 +77,7 @@ function App() {
            <Route path='/product' element={<Products/>}></Route>
            <Route path='/login' element={<Login/>}></Route>
            <Route path='/counter' element={<CounterParent/>}></Route>
+           <Route path='/countstr' element={<WordCountApp/>}></Route>
        </Routes>
     </>
   )

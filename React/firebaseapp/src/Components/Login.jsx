@@ -1,11 +1,14 @@
 import { signInWithPopup ,GoogleAuthProvider} from 'firebase/auth';
 
-import React from 'react'
+import React, { useContext } from 'react'
 import { auth } from '../Firesbase/db';
+import { useNavigate } from 'react-router-dom';
+import { UserContext } from '../context/UserContext';
 
 
 function Login() {
-
+  const {logged,setLogged} = useContext(UserContext)
+    const navigate = useNavigate();
     const loginWithGoogle = async()=>{
        try {
             const provider = new GoogleAuthProvider();
@@ -14,7 +17,16 @@ function Login() {
                 provider
             )
             const userData = result.user;
-            console.log(userData)
+           
+            const loggedUser = {
+               accessToken:userData.accessToken,
+               displayName:userData.displayName,
+               email:userData.email,
+               uid:userData.uid
+            }
+            setLogged(true)
+            localStorage.setItem('loggedUser',JSON.stringify(loggedUser))
+            navigate('/')
 
        } catch (error) {
             console.log(error.message)
