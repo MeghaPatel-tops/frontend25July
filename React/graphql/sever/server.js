@@ -6,6 +6,7 @@ const cors = require("cors");
 
 const { ApolloServer } = require("@apollo/server");
 const { expressMiddleware } = require("@as-integrations/express5");
+const { default: axios } = require('axios');
 
 const TypeDefs = gql`
     type Product{
@@ -16,6 +17,9 @@ const TypeDefs = gql`
     }
     type Query{
         products:[Product]
+    }
+    type Mutation{
+        addProduct(productname: String!,price: Float!,qty: Int!):Product
     }    
 `
 
@@ -36,8 +40,26 @@ let products = [
 
 const resolvers ={
     Query:{
-        products:()=>{
-            return products
+        products:async()=>{
+            try {
+                let res = await axios.get('http://localhost:3000/products');
+                return res.data;
+            } catch (error) {
+               return error
+            }
+        }
+    },
+    Mutation:{
+        addProduct:async(_,args)=>{
+            try {
+                let productData = args;
+                let res = await axios.post('http://localhost:3000/products',productData);
+                console.log(res.data);
+                
+                return res.data;
+            } catch (error) {
+                console.log(err)
+            }
         }
     }
 }
@@ -50,7 +72,7 @@ async function serverStart(){
     const server = new ApolloServer({
     typeDefs:TypeDefs,
     resolvers:resolvers
-})
+    })
     await server.start();
 
     app.use(

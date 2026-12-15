@@ -1,0 +1,35 @@
+{
+  "products": [
+    {
+      "productname": "coffee brew",
+      "price": 1230,
+      "qty": 2,
+      "id": "qm5fuHrVTY0"
+    },
+    {
+      "productname": "coffee brew123",
+      "price": 1230,
+      "qty": 2,
+      "id": "lSx1ifGjCGw"
+    },
+    {
+      "productname": "laptop",
+      "price": 1230,
+      "qty": 2,
+      "id": "s84436kSGPw"
+    },
+    {
+      "productname": "dress",
+      "price": 1200,
+      "qty": 12,
+      "id": "4mmFWrJ2kvw"
+    },
+    {
+      "productname": "Mouse",
+      "price": 1200,
+      "qty": 2,
+      "id": "pzgwMqniI1w"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
