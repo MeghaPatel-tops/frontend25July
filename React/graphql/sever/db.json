@@ -1,34 +1,40 @@
 {
   "products": [
     {
+      "productname": "Mouse",
+      "price": 1200,
+      "qty": 5,
+      "id": "pzgwMqniI1w"
+    },
+    {
       "productname": "coffee brew",
       "price": 1230,
       "qty": 2,
-      "id": "qm5fuHrVTY0"
+      "id": "yx1jMrohh3Q"
     },
     {
-      "productname": "coffee brew123",
+      "productname": "coffee brew",
       "price": 1230,
       "qty": 2,
-      "id": "lSx1ifGjCGw"
+      "id": "ufgshDv-6AM"
     },
     {
       "productname": "laptop",
-      "price": 1230,
+      "price": 1500,
       "qty": 2,
-      "id": "s84436kSGPw"
+      "id": "k5P3CwBxKDE"
     },
     {
       "productname": "dress",
-      "price": 1200,
-      "qty": 12,
-      "id": "4mmFWrJ2kvw"
+      "price": 1500,
+      "qty": 2,
+      "id": "sTgw-BfJp2o"
     },
     {
-      "productname": "Mouse",
-      "price": 1200,
-      "qty": 2,
-      "id": "pzgwMqniI1w"
+      "productname": "zzz",
+      "price": 1230,
+      "qty": 111,
+      "id": "EZMotL4aPZ8"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -20,7 +20,10 @@ const TypeDefs = gql`
     }
     type Mutation{
         addProduct(productname: String!,price: Float!,qty: Int!):Product
-    }    
+        delProduct(id:ID!):Boolean
+        updateProduct(productname: String!,price: Float!,qty: Int!,id:ID !):Product
+    }  
+
 `
 
 let products = [
@@ -54,6 +57,27 @@ const resolvers ={
             try {
                 let productData = args;
                 let res = await axios.post('http://localhost:3000/products',productData);
+                console.log(res.data);
+                
+                return res.data;
+            } catch (error) {
+                console.log(err)
+            }
+        }
+        ,
+        delProduct:async(_,{id})=>{
+            try {
+                console.log(id)
+                let res = await axios.delete('http://localhost:3000/products/'+id);
+                 return result ? true : false;
+            } catch (error) {
+                return false
+            }
+        }
+        ,updateProduct:async(_,args)=>{
+            try {
+                let productData = args;
+                let res = await axios.put(`http://localhost:3000/products/${productData.id}`,productData);
                 console.log(res.data);
                 
                 return res.data;

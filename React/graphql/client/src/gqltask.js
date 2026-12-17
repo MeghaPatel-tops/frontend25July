@@ -22,3 +22,21 @@ export const ADD_PRODUCT=gql`
       }
   }
 ` 
+
+export const UPDATE_PRODUCT=gql`
+  mutation  updateProduct($productname: String !,$price: Float !,$qty: Int !,$id:ID!){
+      updateProduct(productname:$productname,price:$price,qty:$qty,id:$id){
+        id
+        productname
+        price
+        qty
+      }
+  }
+` 
+
+export const DEL_PRODUCT=gql`
+  mutation delProduct($id :ID!)
+     {
+      delProduct(id:$id)
+     }
+`

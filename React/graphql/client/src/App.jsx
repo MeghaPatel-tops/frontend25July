@@ -2,42 +2,63 @@ import { useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
+import { Routes,Route, NavLink } from 'react-router-dom'
 
-import { useQuery } from '@apollo/client/react'
-import { GET_PRODUCTS } from './gqltask'
+import { useMutation, useQuery } from '@apollo/client/react'
+import { DEL_PRODUCT, GET_PRODUCTS } from './gqltask'
 import ProductCreate from './ProductCreate'
+import ProductEdit from './ProductEdit'
+import { useEffect } from 'react'
+import ProductIndex from './ProductIndex'
 
 function App() {
   const [count, setCount] = useState(0)
   const {loading,error,data} = useQuery(GET_PRODUCTS)
-  console.log(data)
+  const [edit,setEdit]=useState(null)
+  const [editData,setEditdata]=useState({})
+  const [delPro]= useMutation(DEL_PRODUCT,{
+     refetchQueries:[
+       {
+        query:GET_PRODUCTS
+       }
+     ]
+  })
+ 
+
+  const delProdduct = (id)=>{
+     
+      delPro({
+        variables:{
+           id:id
+        }
+      })
+  }
+
+  
 
   if (loading) return (<p>loading......</p>)
   if (error)   return (<p>Error</p>)
+  // useEffect(()=>{
 
+  // },[])
   return (
     
     <>
-      <ProductCreate/>
-      <table>
-           <tr>
-            <th>Id</th>
-            <th>Name</th>
-            <th>Price</th>
-            <th>Qty</th>
-           </tr>
-
-           {
-              data && data.products.map((index)=>(
-                  <tr>
-                    <td>{index.id}</td>
-                    <td>{index.productname}</td>
-                    <td>{index.price}</td>
-                    <td>{index.qty}</td>
-                  </tr>
-              ))
-           }
-      </table>
+    <Routes>
+        <Route path="/" element={<ProductIndex/>}>
+            
+        </Route>
+        <Route path="/create" element={<ProductCreate/>}>
+            
+        </Route>
+        
+        <Route path="/edit/:id" element={<ProductEdit/>}>
+            
+        </Route>
+    </Routes>
+     
+     
+    
     </>
   )
 }

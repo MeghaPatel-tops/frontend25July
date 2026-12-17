@@ -1,11 +1,17 @@
 import { useMutation } from '@apollo/client/react';
 import React from 'react'
 import { useState } from 'react';
-import { ADD_PRODUCT } from './gqltask';
+import { ADD_PRODUCT, GET_PRODUCTS } from './gqltask';
+import { useNavigate } from 'react-router-dom';
 
 function ProductCreate() {
     const [product,setProduct]=useState({})
-    const [addPro,{ loading, error, data }] = useMutation(ADD_PRODUCT);
+    const [addPro,{ loading, error, data }] = useMutation(ADD_PRODUCT,{
+      refetchQueries:{
+        query:GET_PRODUCTS
+      }
+    });
+    const navigate = useNavigate();
     const handleChange = (e)=>{
         const {name,value}=e.target;
         setProduct({
@@ -17,13 +23,14 @@ function ProductCreate() {
         e.preventDefault();
         try {
             console.log(product);
-         await addPro({
-            variables:{
-                productname:product.productname,
-                price:parseFloat(product.price),
-                qty:parseInt(product.qty)
-            }
-         })
+            await addPro({
+                variables:{
+                    productname:product.productname,
+                    price:parseFloat(product.price),
+                    qty:parseInt(product.qty)
+                }
+            })
+         navigate('/')  
         } catch (error) {
             console.log(error);
             
