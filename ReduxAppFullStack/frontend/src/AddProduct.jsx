@@ -2,11 +2,13 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { useDispatch, useSelector } from 'react-redux';
 import { createProduct } from './Slice/ProductSlice';
+import { useNavigate } from 'react-router-dom';
 
 function AddProduct() {
     const {msg,error,loader}= useSelector((state)=>state.product)
    
     const dispatch = useDispatch();
+    const navigate = useNavigate();
     
 
     const [product, setProduct] = useState({
@@ -39,7 +41,7 @@ function AddProduct() {
         formData.append("qty", product.qty);
         formData.append("image", image);
         dispatch(createProduct(formData))
-
+        navigate('/view')
       
 
     };

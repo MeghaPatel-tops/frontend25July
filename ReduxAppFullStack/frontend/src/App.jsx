@@ -7,6 +7,7 @@ import {
     Route,
     Link
 } from 'react-router-dom';
+import ProductEdit from './ProductEdit';
 
 
 
@@ -54,6 +55,7 @@ function App() {
                 <Route path="/" element={<AddProduct />} />
 
                 <Route path="/view" element={<ViewProduct />} />
+                 <Route path="/edit/:id" element={<ProductEdit />} />
 
             </Routes>
 
